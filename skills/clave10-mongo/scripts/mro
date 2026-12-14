@@ -1,0 +1,5 @@
+#!/bin/sh
+# Mongo de solo lectura por cuenta. Manda mongo_ro.py por stdin a lkf-addons,
+# asi no se copia nada al contenedor ni a los repos.
+exec docker exec -i -w /srv/scripts/addons/config lkf-addons \
+  python3 - "$@" < "$(dirname "$0")/mongo_ro.py"

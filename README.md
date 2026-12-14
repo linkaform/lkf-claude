@@ -35,7 +35,11 @@ Qué plugins habilitar es decisión de cada quien: Claude Code lo guarda en tu
   `/lkf-claude:worktree` (trabajar una tarea aislada en un git worktree),
   `/lkf-claude:buscar-tests` (qué tests de sdk_testing correr según un problema),
   `/lkf-claude:clave10-work` (flujo común para cualquier cambio: entrada →
-  plan → implementar → `./lkf test` → revisión de subagente → PR).
+  plan → implementar → `./lkf test` → revisión de subagente → PR),
+  `/lkf-claude:clave10-mongo` (Mongo de solo lectura por cuenta),
+  `/lkf-claude:clave10-buscar-fotos-backblaze` (fotos de Backblaze → registro),
+  `/lkf-claude:clave10-reporte` (Soporte: reporte de problema para Slack),
+  `/lkf-claude:account-settings-generator` (`account_settings.py` de una cuenta).
 - **Agents**: `clave10-nuevo-modulo` — arma un módulo nuevo a partir de una
   cuenta de cliente (paquete `model.py` + `app.py`, formas, catálogos y scripts
   bajados con `lkfaddons download`, scripts convertidos en métodos de la clase);

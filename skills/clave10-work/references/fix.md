@@ -5,7 +5,7 @@ Pasos propios de un fix. Se suman al flujo común de `SKILL.md`.
 ## Antes del plan
 
 1. **Reproducir.** Antes de tocar nada, confirma el problema: busca el registro
-   o los datos en la cuenta afectada (Mongo de solo lectura) o corre el script
+   o los datos en la cuenta afectada (Mongo de solo lectura con `clave10-mongo`) o corre el script
    o endpoint en local. Si no se reproduce, dilo y pregunta antes de seguir.
 2. **Causa, no síntoma.** Sigue el flujo hasta encontrar dónde se origina el
    dato o el error. Un `if` que esconde el valor malo no es un fix.

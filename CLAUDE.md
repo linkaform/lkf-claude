@@ -37,6 +37,10 @@ Código en `lkf-claude/mcp/`, conocimiento en `lkf-claude/knowledge/`. Consultab
 - `/buscar-tests` — dado un problema descrito en palabras, dice qué tests de sdk_testing lo cubren, su estado en Notion y cómo correrlos; si no hay cobertura, crea un Task para QA (Citlali)
 - `/worktree <instrucciones>` — crea un worktree aislado en `.trees/<nombre>` y ejecuta ahí la tarea
 - `/clave10-work` — flujo común para cualquier cambio de código (fix o feature) desde cualquier entrada (Slack, Notion, texto, captura): entender, preguntar lo mínimo, plan en plan mode, implementar, `./lkf test`, revisión con el agente `clave10-revisor` (máx. 3 vueltas) y PR
+- `/clave10-mongo` — consultas de solo lectura a la Mongo de cualquier cuenta (`scripts/mro`), sin `workwith` ni scripts temporales
+- `/clave10-buscar-fotos-backblaze` — ubicar a qué registro pertenece una foto de Backblaze y encontrar fotos huérfanas
+- `/clave10-reporte` — para Soporte: arma un reporte de problema con estructura fija para pegar en Slack con @Clave10Bot
+- `/account-settings-generator` — genera el `account_settings.py` de una cuenta con la plantilla estándar
 
 ## Agentes disponibles
 - `clave10-nuevo-modulo` — arma un módulo nuevo a partir de una cuenta de cliente: paquete `model.py` + `app.py` (solo `Base`, otros módulos con `self.load`), baja formas, catálogos y scripts con `lkfaddons download` y convierte los scripts sueltos en métodos de la clase. Sigue `knowledge/conventions/new_module_checklist.md`.

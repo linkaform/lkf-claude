@@ -21,7 +21,7 @@ La entrada puede venir de cualquier lado:
 Resume en 3 a 5 líneas: qué pasa, en qué cuenta(s), qué módulo y qué se espera.
 
 **¿Es cambio de código?** Antes de seguir, confirma la causa con datos (código,
-Mongo de solo lectura, configuración de la cuenta). Si resulta que es
+Mongo de solo lectura con `clave10-mongo`, configuración de la cuenta). Si resulta que es
 configuración de la cuenta, un dato mal capturado o un uso esperado del
 sistema, **termina aquí** sin rama ni PR y entrega:
 
@@ -43,7 +43,7 @@ Luego lee la referencia del tipo:
 ## 2. Preguntar lo mínimo
 
 Máximo 3 preguntas, solo las que bloquean el plan. Lo que puedas averiguar tú
-—leyendo código, la knowledge (`lkf_search`), Mongo de solo lectura— averígualo
+—leyendo código, la knowledge (`lkf_search`), Mongo de solo lectura con `clave10-mongo`— averígualo
 en vez de preguntarlo.
 
 ## 3. Plan (plan mode)
