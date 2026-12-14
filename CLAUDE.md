@@ -36,9 +36,11 @@ Código en `lkf-claude/mcp/`, conocimiento en `lkf-claude/knowledge/`. Consultab
 - `/clave10-pdfs` — sistema de diseño de PDFs y reportes de Clave 10 (librería ReportLab: header, KPIs, tablas, footer "Operación segura.")
 - `/buscar-tests` — dado un problema descrito en palabras, dice qué tests de sdk_testing lo cubren, su estado en Notion y cómo correrlos; si no hay cobertura, crea un Task para QA (Citlali)
 - `/worktree <instrucciones>` — crea un worktree aislado en `.trees/<nombre>` y ejecuta ahí la tarea
+- `/clave10-work` — flujo común para cualquier cambio de código (fix o feature) desde cualquier entrada (Slack, Notion, texto, captura): entender, preguntar lo mínimo, plan en plan mode, implementar, `./lkf test`, revisión con el agente `clave10-revisor` (máx. 3 vueltas) y PR
 
 ## Agentes disponibles
 - `clave10-nuevo-modulo` — arma un módulo nuevo a partir de una cuenta de cliente: paquete `model.py` + `app.py` (solo `Base`, otros módulos con `self.load`), baja formas, catálogos y scripts con `lkfaddons download` y convierte los scripts sueltos en métodos de la clase. Sigue `knowledge/conventions/new_module_checklist.md`.
+- `clave10-revisor` — revisa un cambio antes del PR sin conocer cómo se escribió (solo lectura); lo lanza `/clave10-work`.
 
 ## Rutas de repos
 Nunca hardcodear `~/lkf/<repo>` en scripts de skills. Usar el resolver:
