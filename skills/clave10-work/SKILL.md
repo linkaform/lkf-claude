@@ -20,7 +20,20 @@ La entrada puede venir de cualquier lado:
 
 Resume en 3 a 5 líneas: qué pasa, en qué cuenta(s), qué módulo y qué se espera.
 
-Decide el tipo: `fix`, `feat`, `refactor` o `perf`. Si no es claro, pregúntalo.
+**¿Es cambio de código?** Antes de seguir, confirma la causa con datos (código,
+Mongo de solo lectura, configuración de la cuenta). Si resulta que es
+configuración de la cuenta, un dato mal capturado o un uso esperado del
+sistema, **termina aquí** sin rama ni PR y entrega:
+
+- El diagnóstico en 2 a 4 líneas, con la evidencia (registro, campo, archivo).
+- Una respuesta lista para pegarle a soporte o al cliente, en lenguaje
+  sencillo, que diga qué configurar y dónde.
+
+No mandes esa respuesta tú; el usuario decide si y dónde la publica. Un dato
+mal capturado no se arregla con una guarda en el código.
+
+Si sí es código, decide el tipo: `fix`, `feat`, `refactor` o `perf`. Si no es
+claro, pregúntalo.
 Luego lee la referencia del tipo:
 
 - `fix` → `references/fix.md`
