@@ -244,3 +244,22 @@ reales en la respuesta — no importa que la intención sea solo inspeccionar
 el flujo, el valor queda comprometido en cuanto aparece en una salida
 visible (log, transcript, captura compartida). Si ya se expuso un secreto
 así, rotar la APIKEY o cerrar la sesión afectada cuanto antes.
+
+## 13. Secuencias de escape inválidas en strings y docstrings (Python 3.12)
+
+```python
+# MAL — '\s' no es un escape válido: Python 3.12 imprime SyntaxWarning
+# por stderr al importar el módulo
+def _regex_palabra_flexible(self, palabra):
+    """Arma un patrón tipo 'Juan\s+Pérez'."""
+
+# BIEN — string raw
+def _regex_palabra_flexible(self, palabra):
+    r"""Arma un patrón tipo 'Juan\s+Pérez'."""
+```
+
+**Por qué**: el runner de LinkaForm en prod trata cualquier salida a stderr
+como error. Un docstring con `\s`, `\d`, `\.` sin `r"""` tumbó `menus.py`
+(cuenta chubb sin menús, 2026-12-08) aunque el código era correcto. El
+mini-back local no lo reproduce. Usa `r"..."` en regex y en docstrings que
+las muestren. `lkf-test` ya corre ruff con `W605`.
