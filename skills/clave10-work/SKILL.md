@@ -70,6 +70,8 @@ esta tarea, o el usuario quiere trabajar aislado, ofrece hacerlo con
 - Sin lógica de negocio en scripts: va en `*_utils` o en el model del módulo.
 - `modules`: los cambios generales van a master; nunca cherry-pick a ramas de
   cuenta.
+- Criterios ya decididos (obligatorios, configurables, deshabilitar ≠ borrar,
+  guardas, funciones delicadas): `lkf_get("decisiones_de_diseno")`.
 
 ## 5. Probar en local
 
@@ -101,6 +103,8 @@ sin ese contexto.
   commit y push.
 - Commit solo de rutas explícitas (`git add <ruta>`), nunca `git add -A` ni
   `git add .`.
+- Ramas de cuenta en `modules`, punteros de submódulos y front desde master:
+  `lkf_get("git_ramas_y_commits")`.
 - Sin líneas `Co-Authored-By` de Claude en commits ni en PRs.
 - **`clave10` y `clave10-app`**: ni push de la rama ni PR sin **doble
   confirmación** explícita del usuario (regla 6 del CLAUDE.md de lkf-claude;
@@ -122,7 +126,11 @@ sin ese contexto.
   <vueltas del revisor y sugerencias pendientes>
 
   ## Deploy
-  <repos en orden (back primero) y cuentas afectadas>
+  <repos en orden (back primero), qué necesita cada uno y cuentas afectadas>
   ```
+
+  Para la sección Deploy usa `lkf_get("deploy_y_rollout")`. Si tocaste
+  scripts de `modules` o `*_sdk.py`, lista los archivos: no llegan a ninguna
+  cuenta hasta instalarlos.
 
 - No esperes al CI de GitHub: reporta el link del PR y termina.
