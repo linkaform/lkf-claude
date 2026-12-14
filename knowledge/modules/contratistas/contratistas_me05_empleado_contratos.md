@@ -79,5 +79,5 @@ bloque por su variable.
 - Resto de pestañas del empleado: ME-04.
 - Estatus Abierto / En proceso / Cerrado de Incidentes y Sanciones que cita el
   plan en R-07 no coincide con Vigente / Cumplida del diseño: confirmar.
-- El formulario dice "Durante estos días no podrá laborar en las ubicaciones
-  asignadas", pero el diseño no muestra cómo se aplica ese bloqueo en accesos.
+- El bloqueo de "Durante estos días no podrá laborar" se aplica en la caseta:
+  ver `contratistas_acceso_qr.md`.

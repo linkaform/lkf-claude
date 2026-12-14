@@ -33,6 +33,7 @@
 | ME-03 | Mi Empresa · Empleados | `contratistas_me03_empleados.md` |
 | ME-04 | Detalle de empleado | `contratistas_me04_empleado_detalle.md` |
 | ME-05 | Empleado · Contratos y Sanciones | `contratistas_me05_empleado_contratos.md` |
+| — | Acceso en caseta por QR del empleado | `contratistas_acceso_qr.md` |
 | ME-06 | Mi Empresa · Documentos | `contratistas_me06_documentos.md` |
 | ME-07 | Cumplimiento documental | `contratistas_me07_cumplimiento.md` |
 | ME-08 | Activos | `contratistas_me08_activos.md` |
