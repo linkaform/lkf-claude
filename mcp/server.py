@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import os
 import re
+import warnings
 
 # La base de conocimiento tiene dos niveles.
 #
@@ -236,6 +237,27 @@ def lkf_validate(code: str) -> str:
         issues.append(
             "SUPER: Clase hereda de Base pero no llama super().__init__(). "
             "El primer statement del __init__ debe ser super().__init__(...)"
+        )
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", SyntaxWarning)
+        try:
+            compile(code, "<lkf_validate>", "exec")
+        except (SyntaxWarning, SyntaxError) as e:
+            # Con el warning como error, el compilador lo relanza como SyntaxError.
+            if "escape sequence" in str(e):
+                issues.append(
+                    f"STDERR_WARNING: {e.msg if hasattr(e, 'msg') else e} (línea {e.lineno}). "
+                    "En prod el runner trata el stderr como error y el script falla. "
+                    "Usa strings raw (r\"...\")."
+                )
+
+    if (re.search(r"\bdispatch(_with_api_key)?\(", code)
+            and "sys.stdout.write" in code
+            and not re.search(r"status_code\s*(>=|<)\s*400|raise_for_error|sys\.exit\(1\)", code)):
+        issues.append(
+            "SDK_ERRORS: el _sdk.py escribe la respuesta de Sanic sin revisar status_code. "
+            "Un 400 llega al front como success:true. Ver patterns/sanic_sdk_errores_y_deploy.md"
         )
 
     if not issues:
