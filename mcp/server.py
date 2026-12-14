@@ -252,12 +252,19 @@ def lkf_validate(code: str) -> str:
                     "Usa strings raw (r\"...\")."
                 )
 
-    if (re.search(r"\bdispatch(_with_api_key)?\(", code)
-            and "sys.stdout.write" in code
-            and not re.search(r"status_code\s*(>=|<)\s*400|raise_for_error|sys\.exit\(1\)", code)):
+    if (re.search(r"raise_errors\s*=\s*False", code)
+            and not re.search(r"status_code", code)):
         issues.append(
-            "SDK_ERRORS: el _sdk.py escribe la respuesta de Sanic sin revisar status_code. "
-            "Un 400 llega al front como success:true. Ver patterns/sanic_sdk_errores_y_deploy.md"
+            "SDK_ERRORS: dispatch(..., raise_errors=False) sin revisar status_code. "
+            "Un error de Sanic llegaría al front como success:true. Quita raise_errors=False "
+            "(dispatch ya lanza en >= 400) o revisa el status. Ver patterns/sanic_sdk_errores_y_deploy.md"
+        )
+    if (re.search(r"from middleware\.auth import", code)
+            and re.search(r"def raise_for_error\(|sys\.stderr\.write\(\s*['\"]Exception: ", code)):
+        issues.append(
+            "SDK_ERRORS: el _sdk.py maneja el error de Sanic por su cuenta. dispatch() ya lanza "
+            "en >= 400 (middleware.auth.raise_for_error); no copies ese manejo. "
+            "Ver patterns/sanic_sdk_errores_y_deploy.md"
         )
 
     if not issues:

@@ -5,37 +5,43 @@
 > lleguen como error, cómo llevar un cambio de Sanic a prod y qué confunde en
 > local.
 
-## Un 400 de Sanic llega al front como éxito
+## Un error de Sanic termina el script con error
 
-`dispatch()` (`app/middleware/auth.py`) regresa la respuesta tal cual; no
-falla con status ≥ 400. Si el `_sdk.py` solo hace
-`sys.stdout.write(simplejson.dumps(response.json()))`, un 400 de Sanic llega
-al front como HTTP 200 / `success: true` y el front muestra "guardado" sin
-haber guardado nada.
+Desde el 2026-12-14 (lkf-sanic-apps#72, en prod en las 15 cuentas),
+`dispatch()` (`app/middleware/auth.py`) llama a `raise_for_error()` cuando la
+ruta responde `>= 400`. Lanza `Exception('{"exception": {title, msg,
+status_code}}')`, el traceback cae en stderr y el runner (prod y mini-back)
+responde HTTP 400 con `success: false` / `error.exception`, igual que un
+`LKFException` de addons. El traceback de Sanic va a stdout (`_print_trace`) y
+llega al `log`, no al front.
 
-Patrón correcto (dos variantes, ya en uso):
+Por eso un `_sdk.py` solo necesita:
 
 ```python
-# Variante 1 (activos_sdk.py): relanzar
-def raise_for_error(response):
-    if response.status_code < 400:
-        return
-    body = response.json() if response.content else {}
-    exception = body.get('exception') if isinstance(body.get('exception'), dict) else body
-    exception.setdefault('status_code', response.status_code)
-    raise Exception(simplejson.dumps({'exception': exception}))
-
-# Variante 2 (articulos_consecionados_sdk.py): stderr + exit 1
-if response.status_code >= 400:
-    sys.stderr.write('Exception: ' + simplejson.dumps({'exception': body}))
-    sys.exit(1)
-sys.stdout.write(simplejson.dumps(body))
+response = handler(params)          # dispatch(...) ya lanzó si hubo error
+sys.stdout.write(simplejson.dumps(response.json()))
 ```
 
-Con eso el mini-back y prod responden `success: false` / `error.exception`,
-igual que un `LKFException` de addons. **Revísalo en cada `_sdk.py` nuevo o
-que toques**: al 2026-12-14, 42 de los 61 `_sdk.py` de master de
-sdk-modules-sanic no lo hacen.
+- **No copies `raise_for_error` ni el `sys.stderr.write('Exception: ...')`** en
+  el script: ya vive en `middleware.auth`. Las copias que quedan en algunos
+  `_sdk.py` de master son anteriores al cambio y ya no se ejecutan en el
+  camino de error.
+- `dispatch(..., raise_errors=False)` regresa la respuesta cruda. Úsalo solo
+  si el script decide algo con el status, y entonces revísalo tú.
+- Las rutas de Sanic no regresan 4xx "de negocio": todo 4xx/5xx sale de
+  `middleware/error_handlers.py`, así que `>= 400` siempre es fallo.
+- **Lo que esto no cubre:** si la ruta responde 200 con el rechazo de
+  LinkaForm adentro (p. ej. `{status_code: 400, json: {...}}` de
+  `patch_multi_record`), llega como `success: true`. Eso se arregla en el
+  servicio, lanzando `LKFException`.
+- **Hooks y workflows:** un `_sdk.py` que corre como hook "before" de
+  LinkaForm ahora falla con el error de Sanic y bloquea el guardado del
+  registro.
+
+**Front:** `apiPost` (`clave10/src/lib/api.ts`) muestra
+`error.exception.msg`; `errorMsj` (`src/lib/utils.ts`) también lo entiende. Un
+hook que lea `response.response.data.*` debe revisar `!success` antes: con el
+fallo, `response` llega vacío.
 
 ## Llevar un cambio de Sanic a prod
 
