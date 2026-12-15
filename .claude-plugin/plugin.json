@@ -1,7 +1,7 @@
 {
   "name": "lkf-claude",
   "description": "Conocimiento, skills y MCP server para desarrollar con linkaform_sdk usando Claude Code",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "author": {
     "name": "Linkaform"
   },
@@ -10,6 +10,6 @@
   "license": "MIT",
   "dependencies": [
     { "name": "security-guidance", "marketplace": "claude-plugins-official" },
-    { "name": "code-simplifier", "marketplace": "anthropic-plugin-directory" }
+    { "name": "code-simplifier", "marketplace": "claude-plugins-official" }
   ]
 }
