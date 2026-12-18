@@ -37,6 +37,11 @@ Si un item referencia a otro del mismo tipo (`{{ catalog.X.id }}`, `{{ form.X.id
 lista en `install_order` antes de quien la usa (`install_order = ['fabricantes_sync']`). El instalador
 instala scripts, luego catálogos, luego formas. Ver `new_module_checklist` → "Orden de instalación".
 
+Crea además el esqueleto vacío en `lkf-sanic-apps/addons/<nombre>/items/{catalogs,forms,reports,scripts}/__init__.py`
+(mismo contenido que los de `accesos`: import del `*Resource` y `install_order = []`; `items/` sin `__init__.py`).
+Sin él, `lkfaddons.py install -m <nombre>` corrido en `lkf-sanic-app` falla con
+`No module named '<nombre>.items'`. Ver `new_module_checklist` → "Esqueleto `items/` también en `lkf-sanic-apps`".
+
 Los scripts que corren en la plataforma no van ahí: van en
 `modules/<nombre>/items/scripts/<Carpeta>/`, con un `<nombre>_utils.py`. Créalos solo si
 ya hay scripts.

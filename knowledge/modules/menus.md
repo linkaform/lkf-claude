@@ -173,3 +173,20 @@ algo de solo-lectura (ej. `list_menu_items`) — si regresa
 `lkfaddons install -m base -i scripts` para ESA cuenta antes de continuar.
 Que un script ya funcione en la cuenta de pruebas no dice nada sobre otras
 cuentas reales.
+
+## Los módulos instalan sus menús (`items/menus`)
+
+`lkfaddons.py install -m <modulo> -i menus` (o `-y`) carga los menús del módulo al catálogo
+`ELEMENTOS_MENU` desde hojas de Google, con `MenuResource`
+(`addons/lkf_addons/items/menu_resource.py`). Ya no se dan de alta a mano en Configuración > Menús.
+
+- Cada archivo de `<modulo>/items/menus/*.xml|json` es un JSON con `spreadsheet_url` (hoja
+  compartida por link) y, opcional, `mapping`; sin él usa el de `elementos_menu_data.xml`. Las columnas
+  de la hoja son las de ese mapping (ver `operaciones_menus.csv` de ejemplo).
+- Cada archivo queda en `LKFModules` como `item_type: menu`, `status: installed`; mientras siga
+  installed se salta. Con `-f` se vuelve a cargar, y la carga es **aditiva**: vacía antes las filas
+  de esa hoja o quedarán duplicadas.
+- Personalización por cuenta: el archivo en `addons/<modulo>/items/menus/` aplica a todas las cuentas;
+  el de la rama de la cuenta en `modules/<modulo>/items/menus/` (p. ej. `chubb`) solo a esa cuenta.
+- Requiere `base` instalado (catálogo `elementos_menu`). Instalar crea las filas del catálogo, no
+  asigna keys a los usuarios, y el front conserva el menú hasta cerrar sesión.

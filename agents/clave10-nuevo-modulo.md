@@ -19,6 +19,7 @@ Estas reglas son las mismas de `knowledge/conventions/new_module_checklist.md` y
 2. **Dos capas, dos carpetas.**
    - `addons/lkf_addons/addons/<modulo>/` es la **base** del módulo: `__init__.py` (`depends = ['base', ...]` con los módulos que cargues **y** los dueños de los catálogos y formas que referencian los XML, incluidas las transitivas: el instalador resuelve un solo nivel), `model.py`, `app.py`, `report.py` e `items/forms/<Carpeta>/` e `items/catalogs/<Carpeta>/`.
    - `addons/modules/<modulo>/items/scripts/<Carpeta>/` es la **personalización**: los scripts y un `<x>_utils.py`. No pongas formas ni catálogos ahí.
+   - `lkf-sanic-apps/addons/<modulo>/items/{catalogs,forms,reports,scripts}/__init__.py` es el **esqueleto vacío** (import del `*Resource` y `install_order = []`, igual que `accesos`; `items/` sin `__init__.py`). Créalo siempre: sin él, `lkfaddons.py install` en `lkf-sanic-app` falla con `No module named '<modulo>.items'`.
    - `<Carpeta>` replica la carpeta que tiene el item en la cuenta. Si está en la raíz, usa un nombre del dominio (por ejemplo `Servicios`).
 3. **Nunca IDs fijos en `app.py`.**
    - Los IDs de formas y catálogos se registran en `model.py` por nombre, con `self.lkm`, y los métodos usan el atributo: `self.INFORME_SERVICIO = self.lkm.form_id('informe_de_servicio','id')` y `self.CLIENTES_CAT = self.lkm.catalog_id('clientes')` (con `_ID` y `_OBJ_ID`). El nombre del atributo es el de la forma acortado (como `ACCESOS_NOTAS`). Un `"form_id": 119972` o un `search_catalog(124722, ...)` en `app.py` es un error: esos números son de una sola cuenta.
@@ -129,6 +130,7 @@ docker exec -u 1000 -e PYTHONPATH=/srv/scripts/addons/config -w /srv/scripts/add
 
 Reporta cada punto como cumplido o no, con evidencia:
 - Existen `model.py`, `app.py`, `__init__.py` y el `<x>_utils.py`.
+- Existe el esqueleto `items/<tipo>/__init__.py` (4 tipos) en `lkf-sanic-apps/addons/<modulo>/`.
 - `install_order` en `items/catalogs/__init__.py` y `items/forms/__init__.py` cubre las dependencias entre items del módulo, y `depends` cubre las de otros módulos.
 - `model.py` hereda solo de `Base`, y `app.py` solo de `model.py`. Ninguno importa otros módulos.
 - Sin restos de placeholders (`ModuleName`, `module_name`, `Name_Your_Object`).

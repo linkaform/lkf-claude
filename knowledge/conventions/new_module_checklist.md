@@ -6,7 +6,7 @@ Si el módulo se arma a partir de una cuenta de cliente (formas, catálogos y sc
 existen en la plataforma), usa el agente `clave10-nuevo-modulo`: aplica este checklist y
 además baja los items y modulariza los scripts.
 
-## Dos capas, dos carpetas
+## Dos capas, dos carpetas (y el esqueleto en `lkf-sanic-apps`)
 
 Un módulo vive en dos lugares del repo `addons`:
 
@@ -33,6 +33,27 @@ modules/mi_modulo/items/scripts/<Carpeta>/
 ```
 
 `<Carpeta>` es la carpeta que el item tiene en la cuenta (por ejemplo `Servicios`).
+
+### Esqueleto `items/` también en `lkf-sanic-apps`
+
+El contenedor `lkf-sanic-app` monta `lkf-sanic-apps/addons` como `lkf_addons`, y
+`lkfaddons.py install` hace `import_module('<modulo>.items.scripts')` (y `catalogs`, `forms`,
+`reports`) **sin `try`**. Si el módulo existe ahí (porque tiene `app.py`/`routes.py`) pero no
+tiene `items/`, el install truena con `ModuleNotFoundError: No module named '<modulo>.items'`.
+Por eso todo módulo nuevo crea también, aunque los items vivan todavía en `addons`:
+
+```
+lkf-sanic-apps/addons/mi_modulo/
+  __init__.py
+  items/
+    catalogs/__init__.py   ← from lkf_addons.items.catalog_resource import CatalogResource; install_order = []
+    forms/__init__.py      ← from lkf_addons.items.form_resource import FormResource; install_order = []
+    reports/__init__.py    ← from lkf_addons.items.report_resource import ReportResource; install_order = []
+    scripts/__init__.py    ← from lkf_addons.items.script_resource import ScriptResource; install_order = []
+```
+
+`items/` no lleva `__init__.py` propio (así está en `accesos`). Cuando los items migren de
+`addons` a `lkf-sanic-apps`, esos `__init__.py` ya son su destino: solo se llena `install_order`.
 
 ## Reglas
 
@@ -70,6 +91,7 @@ modules/mi_modulo/items/scripts/<Carpeta>/
   - [ ] `self.load(...)` solo para los módulos que la lógica use
 - [ ] Crear `modules/mi_modulo/items/scripts/<Carpeta>/mi_modulo_utils.py`
 - [ ] Agregar `__init__.py` en cada subcarpeta de `items/` (los de la plantilla traen el import del `*Resource` y `install_order = []`)
+- [ ] Crear el esqueleto `items/{catalogs,forms,reports,scripts}/__init__.py` (con `install_order = []`) también en `lkf-sanic-apps/addons/mi_modulo/` (ver arriba)
 - [ ] Revisar las referencias entre items del módulo y llenar `install_order` en `items/catalogs/__init__.py` y `items/forms/__init__.py` (ver "Orden de instalación")
 - [ ] Bajar las formas y catálogos con `lkfaddons download` y dejarlos en
       `lkf_addons/addons/mi_modulo/items/` (no en `modules`)
