@@ -25,4 +25,4 @@ Pasos propios de un fix. Se suman al flujo común de `SKILL.md`.
 ## Al implementar
 
 - Primero escribe el test que falla con el bug y luego el fix que lo pone en
-  verde.
+  verde. Reglas para escribirlo: `lkf_get("tests_unitarios")`.

@@ -24,4 +24,6 @@ negocio). Se suman al flujo común de `SKILL.md`.
 
 ## Al implementar
 
-- Unitarios para la lógica nueva en `test_unit_cases.py` del módulo.
+- Unitarios para la lógica nueva, con las reglas de `lkf_get("tests_unitarios")`:
+  un test por caso sin `parametrize`, y en `test_unit_cases.py` solo los casos
+  principales (máximo 10); los demás, en otro archivo de `unit/`.
